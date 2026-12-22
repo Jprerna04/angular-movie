@@ -1,0 +1,36 @@
+<div class="movie-page" *ngIf="movie">
+  <header class="navbar">
+    <span class="brand">Rotten Potatoes</span>
+    <button class="back-btn" (click)="goBack()">← Back</button>
+  </header>
+
+  <div class="detail-container">
+    <img [src]="movie.poster" [alt]="movie.title" class="detail-poster" />
+
+    <div class="detail-info">
+      <h1 class="detail-title">{{ movie.title }}</h1>
+      <p class="detail-meta">{{ movie.year }} &nbsp;·&nbsp; {{ movie.genre }}</p>
+
+      <div class="rating-row">
+        <span class="rating-score" [style.color]="getRatingColor(movie.rating)">
+          {{ movie.rating }} / 10
+        </span>
+        <span class="stars">{{ getStars(movie.rating) }}</span>
+        <span class="votes">({{ movie.votes }} votes)</span>
+      </div>
+
+      <p class="description">{{ movie.description }}</p>
+
+      <div class="meta-block">
+        <div class="meta-item">
+          <span class="meta-label">Director</span>
+          <span class="meta-value">{{ movie.director }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cast</span>
+          <span class="meta-value">{{ movie.cast }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
