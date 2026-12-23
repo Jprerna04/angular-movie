@@ -1,24 +1,76 @@
 <div class="home-page">
+  <!-- Navbar -->
   <header class="navbar">
     <span class="brand">Rotten Potatoes</span>
-    <button class="logout-btn" (click)="logout()">Logout</button>
+    <div class="nav-right">
+      <span class="movie-count">{{ movies.length }} films</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
   </header>
 
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">Popular Movies</h1>
+    <p class="hero-sub">Handpicked titles rated by millions of viewers</p>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Search movies…"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearch()"
+      />
+    </div>
+
+    <!-- Genre filters -->
+    <div class="genre-filters">
+      <button
+        class="genre-chip"
+        [class.active]="activeGenre === ''"
+        (click)="filterGenre('')"
+      >All</button>
+      <button
+        class="genre-chip"
+        *ngFor="let g of genres"
+        [class.active]="activeGenre === g"
+        (click)="filterGenre(g)"
+      >{{ g }}</button>
+    </div>
+  </section>
+
+  <!-- Grid -->
   <main class="content">
-    <h1 class="page-title">Popular Movies</h1>
-    <div class="movie-grid">
-      <div class="movie-card" *ngFor="let movie of movies" (click)="openMovie(movie)">
+    <div class="movie-grid" *ngIf="filtered.length > 0; else noResults">
+      <div class="movie-card" *ngFor="let movie of filtered" (click)="openMovie(movie)">
         <div class="poster-wrap">
-          <img [src]="movie.poster" [alt]="movie.title" class="poster" />
+          <img [src]="movie.poster" [alt]="movie.title" class="poster" loading="lazy" />
+          <div class="poster-overlay">
+            <span class="view-label">View Details</span>
+          </div>
           <span class="rating-badge" [style.background]="getRatingColor(movie.rating)">
             ★ {{ movie.rating }}
           </span>
         </div>
         <div class="card-body">
           <h3 class="movie-title">{{ movie.title }}</h3>
-          <p class="movie-meta">{{ movie.year }} &nbsp;·&nbsp; {{ movie.genre }}</p>
+          <p class="movie-meta">
+            <span class="year">{{ movie.year }}</span>
+            <span class="dot">·</span>
+            <span class="genre-tag">{{ movie.genre.split('/')[0].trim() }}</span>
+          </p>
         </div>
       </div>
     </div>
+    <ng-template #noResults>
+      <div class="no-results">
+        <span class="no-results-icon">🎬</span>
+        <p>No movies match your search.</p>
+      </div>
+    </ng-template>
   </main>
 </div>
